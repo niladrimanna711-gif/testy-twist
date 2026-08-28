@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Panel — Testy Twist</title>
+<link rel="stylesheet" href="/admin/css/admin.css?v=1" />
+</head>
+<body>
+
+<!-- ================= LOGIN SCREEN ================= -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="mark" style="width:40px;height:40px;font-size:16px;border-radius:11px;background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#FDEDE6;display:flex;align-items:center;justify-content:center;">TT</div>
+    <h1>Admin Login</h1>
+    <p class="sub">Manage Testy Twist orders &amp; menu</p>
+    <div class="error-msg" id="loginError"></div>
+    <form id="loginForm">
+      <div class="field"><label>Username</label><input type="text" id="loginUsername" required /></div>
+      <div class="field"><label>Password</label><input type="password" id="loginPassword" required /></div>
+      <button type="submit" class="btn btn-primary btn-block">Login</button>
+    </form>
+    <p style="font-size:11px;color:var(--text-muted);margin-top:18px;text-align:center;">
+      Default: admin / admin123 — change your password in Settings after logging in
+    </p>
+  </div>
+</div>
+
+<!-- ================= ADMIN DASHBOARD ================= -->
+<div class="admin-shell" id="adminShell" style="display:none">
+  <aside class="admin-sidebar" id="sidebar">
+    <div class="brand">
+      <div class="mark" style="width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#FDEDE6;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;">TT</div>
+      Admin
+    </div>
+    <div class="nav-item active" data-view="orders"><span class="glyph">📦</span> Orders</div>
+    <div class="nav-item" data-view="menu"><span class="glyph">🍲</span> Menu Items</div>
+    <div class="nav-item" data-view="categories"><span class="glyph">🏷️</span> Categories</div>
+    <div class="nav-item" data-view="customers"><span class="glyph">👥</span> Customers</div>
+    <div class="nav-item" data-view="settings"><span class="glyph">⚙️</span> Settings</div>
+    <div class="nav-item" data-view="site"><span class="glyph">→</span> View Live Site</div>
+    <div class="sidebar-footer">
+      <div class="who" id="whoAmI">—</div>
+      <button class="btn btn-ghost btn-block btn-sm" id="logoutBtn">Logout</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+
+    <!-- ---------- ORDERS VIEW ---------- -->
+    <section class="view active" id="view-orders">
+      <div class="admin-topbar">
+        <div><h1>Orders</h1><div class="sub">New orders appear at the top — update status as you go</div></div>
+        <button class="btn btn-ghost btn-sm" id="refreshOrdersBtn">↻ Refresh</button>
+      </div>
+      <div class="stats-row" id="orderStats"></div>
+      <div class="data-list" id="ordersList"></div>
+    </section>
+
+    <!-- ---------- MENU ITEMS VIEW ---------- -->
+    <section class="view" id="view-menu">
+      <div class="admin-topbar">
+        <div><h1>Menu Items</h1><div class="sub">Add dishes, set price, photo, and availability</div></div>
+      </div>
+      <div class="section-toolbar"><span></span><button class="btn btn-primary" id="addItemBtn">+ Add Item</button></div>
+      <div class="data-list" id="itemList"></div>
+    </section>
+
+    <!-- ---------- CATEGORIES VIEW ---------- -->
+    <section class="view" id="view-categories">
+      <div class="admin-topbar">
+        <div><h1>Categories</h1><div class="sub">Group your menu — Starters, Main Course, Desserts, etc.</div></div>
+      </div>
+      <div class="section-toolbar"><span></span><button class="btn btn-primary" id="addCategoryBtn">+ Add Category</button></div>
+      <div class="data-list" id="categoryList"></div>
+    </section>
+
+    <!-- ---------- CUSTOMERS VIEW ---------- -->
+    <section class="view" id="view-customers">
+      <div class="admin-topbar">
+        <div><h1>Customers</h1><div class="sub">Everyone who signed up to order from Testy Twist</div></div>
+      </div>
+      <div class="data-list" id="customerList"></div>
+    </section>
+
+    <!-- ---------- SETTINGS VIEW ---------- -->
+    <section class="view" id="view-settings">
+      <div class="admin-topbar"><div><h1>Settings</h1><div class="sub">Restaurant info shown to customers</div></div></div>
+      <div class="card-panel" style="max-width:480px">
+        <div class="error-msg" id="settingsError"></div>
+        <form id="settingsForm">
+          <div class="field"><label>Restaurant Name</label><input type="text" id="stRestaurantName" /></div>
+          <div class="field"><label>Contact Phone</label><input type="tel" id="stContactPhone" /></div>
+          <div class="field"><label>Address</label><textarea id="stAddress"></textarea></div>
+          <div class="field"><label>Opening Hours</label><input type="text" id="stOpeningHours" placeholder="e.g. 11:00 AM – 10:30 PM" /></div>
+          <div class="field"><label>Delivery Charge (₹)</label><input type="number" id="stDeliveryCharge" min="0" /></div>
+          <div class="field"><label>Minimum Order Amount (₹)</label><input type="number" id="stMinimumOrder" min="0" /></div>
+          <div class="field"><label>PhonePe / UPI ID</label><input type="text" id="stUpiId" placeholder="yourname@upi" /></div>
+          <button type="submit" class="btn btn-primary">Save Settings</button>
+        </form>
+      </div>
+
+      <div class="card-panel" style="max-width:480px;margin-top:18px">
+        <h2 style="font-family:var(--font-display);font-size:16px;margin:0 0 14px">Change Admin Password</h2>
+        <div class="error-msg" id="pwError"></div>
+        <form id="changePasswordForm">
+          <div class="field"><label>New Password</label><input type="password" id="newPassword" minlength="6" required /></div>
+          <div class="field"><label>Confirm New Password</label><input type="password" id="confirmPassword" minlength="6" required /></div>
+          <button type="submit" class="btn btn-primary">Update Password</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ================= MODAL: Category ================= -->
+<div class="modal-overlay" id="categoryModal">
+  <div class="modal-box">
+    <h2 id="categoryModalTitle">Add Category</h2>
+    <div class="error-msg" id="categoryModalError"></div>
+    <form id="categoryForm">
+      <input type="hidden" id="categoryId" />
+      <div class="field"><label>Name</label><input type="text" id="categoryName" placeholder="e.g. Starters" required /></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close="categoryModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= MODAL: Menu Item ================= -->
+<div class="modal-overlay" id="itemModal">
+  <div class="modal-box">
+    <h2 id="itemModalTitle">Add Item</h2>
+    <div class="error-msg" id="itemModalError"></div>
+    <form id="itemForm">
+      <input type="hidden" id="itemId" />
+      <div class="field"><label>Name</label><input type="text" id="itemName" required /></div>
+      <div class="field"><label>Category</label><select id="itemCategory"></select></div>
+      <div class="field"><label>Description</label><textarea id="itemDescription"></textarea></div>
+      <div class="field"><label>Price (₹)</label><input type="number" id="itemPrice" min="0" step="1" required /></div>
+      <div class="field">
+        <label>Photo — upload</label>
+        <input type="file" id="itemImageFile" accept="image/*" />
+        <div class="upload-hint">Or paste an image URL below</div>
+      </div>
+      <div class="or-divider">— or —</div>
+      <div class="field"><label>Image URL</label><input type="text" id="itemImageUrl" placeholder="https://..." /></div>
+      <div class="field checkbox"><input type="checkbox" id="itemSpecial" /><label for="itemSpecial">Mark as Today's Special</label></div>
+      <div class="field checkbox"><input type="checkbox" id="itemAvailable" checked /><label for="itemAvailable">Available (uncheck if sold out)</label></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close="itemModal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="success-toast" id="toast"></div>
+
+<script src="/admin/js/admin.js?v=1"></script>
+</body>
+</html>
